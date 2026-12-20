@@ -1,0 +1,12 @@
+# AWS SAM Configuration Template
+# Copy to infra/samconfig.toml and customize locally. Never commit samconfig.toml if it holds account IDs/secrets.
+
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "wintermesh-x-dev"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true
+resolve_s3 = true
+parameter_overrides = "Environment=dev RequireOperatorApproval=true AllowSimulatedData=true"

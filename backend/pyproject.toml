@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wintermesh-x"
+version = "0.1.0"
+description = "Reliability-Aware Autonomous Winter Mobility Orchestration System"
+readme = "../README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Team Forsaken — AWS Winter Hacks 2026" }
+]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v --strict-markers"
+markers = [
+    "unit: Fast pure-domain and optimizer unit tests",
+    "integration: API and persistence integration tests",
+    "concurrency: Race-condition and atomic capacity tests",
+    "failure_injection: Duplicate, stale, timeout, and partial-failure tests",
+    "dynamodb_local: Live tests executed against real DynamoDB Local container",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["wintermesh"]

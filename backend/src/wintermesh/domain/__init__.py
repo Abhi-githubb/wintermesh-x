@@ -1,0 +1,97 @@
+"""WinterMesh X — pure domain model public exports."""
+
+from wintermesh.domain.enums import (
+    AccessibilityFeature,
+    AllocationStatus,
+    AuditAction,
+    ConnectivityState,
+    DataOrigin,
+    DisruptionType,
+    EventProcessingStatus,
+    OptimizationMethod,
+    PriorityTier,
+    ReasonCode,
+    RecoveryPlanStatus,
+    SyncStatus,
+    TripStatus,
+)
+from wintermesh.domain.errors import (
+    CapacityExceededError,
+    DomainError,
+    IdempotencyConflictError,
+    IncompatibleTripError,
+    InvalidStateTransitionError,
+    InvariantViolationError,
+    StaleEventError,
+)
+from wintermesh.domain.events import (
+    DisruptionEvent,
+    DriverSyncEnvelope,
+    DriverSyncItemResult,
+    VehicleTelemetry,
+)
+from wintermesh.domain.graph import TransitGraph
+from wintermesh.domain.invariants import (
+    check_all_invariants,
+    check_allocation_compatibility,
+    check_no_double_booking,
+    check_reservation_conservation,
+    check_trip_capacity,
+)
+from wintermesh.domain.network import Route, RouteStop, Stop, Trip, TripStop, Vehicle
+from wintermesh.domain.passenger import Allocation, PassengerBooking
+from wintermesh.domain.recovery import (
+    AuditRecord,
+    CostBreakdown,
+    OptimizerWeights,
+    ReassignmentProposal,
+    RecoveryPlan,
+    UnassignedPassenger,
+)
+
+__all__ = [
+    "AccessibilityFeature",
+    "Allocation",
+    "AllocationStatus",
+    "AuditAction",
+    "AuditRecord",
+    "CapacityExceededError",
+    "ConnectivityState",
+    "CostBreakdown",
+    "DataOrigin",
+    "DisruptionEvent",
+    "DisruptionType",
+    "DomainError",
+    "DriverSyncEnvelope",
+    "DriverSyncItemResult",
+    "EventProcessingStatus",
+    "IdempotencyConflictError",
+    "IncompatibleTripError",
+    "InvalidStateTransitionError",
+    "InvariantViolationError",
+    "OptimizationMethod",
+    "OptimizerWeights",
+    "PassengerBooking",
+    "PriorityTier",
+    "ReasonCode",
+    "ReassignmentProposal",
+    "RecoveryPlan",
+    "RecoveryPlanStatus",
+    "Route",
+    "RouteStop",
+    "StaleEventError",
+    "Stop",
+    "SyncStatus",
+    "TransitGraph",
+    "Trip",
+    "TripStatus",
+    "TripStop",
+    "UnassignedPassenger",
+    "Vehicle",
+    "VehicleTelemetry",
+    "check_all_invariants",
+    "check_allocation_compatibility",
+    "check_no_double_booking",
+    "check_reservation_conservation",
+    "check_trip_capacity",
+]

@@ -1,0 +1,41 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DynamoDBLeastPrivilegeTableAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:Query",
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:TransactWriteItems"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:556000333331:table/wintermesh-x-*",
+        "arn:aws:dynamodb:us-east-1:556000333331:table/wintermesh-x-*/index/entity-status-index",
+        "arn:aws:dynamodb:us-east-1:556000333331:table/wintermesh-x-*/index/route-origin-index"
+      ]
+    },
+    {
+      "Sid": "CloudWatchRuntimeLogsWrite",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:556000333331:log-group:/aws/lambda/wintermesh-x-api-*:log-stream:*"
+    },
+    {
+      "Sid": "XRayActiveTracingWrite",
+      "Effect": "Allow",
+      "Action": [
+        "xray:PutTraceSegments",
+        "xray:PutTelemetryRecords"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

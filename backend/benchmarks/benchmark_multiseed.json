@@ -1,0 +1,1341 @@
+{
+  "generated_at_utc": "2026-12-19T01:26:57.786974+00:00",
+  "data_origin": "SIMULATED",
+  "seeds": [
+    2026,
+    7,
+    42,
+    99,
+    101
+  ],
+  "disclaimer": "All multi-seed runs are reported unmodified, including seeds where accessible-capacity protection increases unrestricted passenger wait time.",
+  "per_seed": [
+    {
+      "seed": 2026,
+      "results": [
+        {
+          "algorithm": "wintermesh_optimizer",
+          "optimization_method": "HYBRID_EXACT_UNIT_AND_HEURISTIC_GROUP",
+          "optimality_scope": "UNIT_SUBPROBLEMS_EXACT_GROUPS_HEURISTIC_NOT_GLOBAL",
+          "is_globally_optimal": false,
+          "time_budget_exceeded": false,
+          "seed": 2026,
+          "data_origin": "SIMULATED",
+          "num_stops": 30,
+          "num_vehicles": 50,
+          "num_bookings": 1000,
+          "num_disruptions": 19,
+          "affected_bookings": 87,
+          "fulfilled_bookings": 81,
+          "unfulfilled_bookings": 6,
+          "fulfilled_passengers": 97,
+          "unfulfilled_passengers": 6,
+          "wheelchair_affected": 4,
+          "wheelchair_fulfilled": 4,
+          "accessible_capacity_remaining": 86,
+          "booking_weighted_avg_wait_minutes": 7.2,
+          "passenger_weighted_avg_wait_minutes": 7.147,
+          "total_waiting_time_minutes": 583.217,
+          "total_passenger_minutes_lost": 693.217,
+          "average_delay_minutes": 7.2,
+          "reassigned_passengers": 81,
+          "fulfillment_by_priority_tier": {
+            "MEDICAL": {
+              "affected_bookings": 2,
+              "fulfilled_bookings": 2,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 2,
+              "fulfilled_passengers": 2,
+              "unfulfilled_passengers": 0
+            },
+            "ACCESSIBLE": {
+              "affected_bookings": 2,
+              "fulfilled_bookings": 2,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 2,
+              "fulfilled_passengers": 2,
+              "unfulfilled_passengers": 0
+            },
+            "SENIOR_OR_YOUTH": {
+              "affected_bookings": 9,
+              "fulfilled_bookings": 9,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 10,
+              "fulfilled_passengers": 10,
+              "unfulfilled_passengers": 0
+            },
+            "STANDARD": {
+              "affected_bookings": 74,
+              "fulfilled_bookings": 68,
+              "unfulfilled_bookings": 6,
+              "affected_passengers": 89,
+              "fulfilled_passengers": 83,
+              "unfulfilled_passengers": 6
+            }
+          },
+          "overbooking_violations": 0,
+          "accessibility_violations": 0,
+          "capacity_utilization": 0.4805,
+          "planning_execution_time_ms": 31.0
+        },
+        {
+          "algorithm": "fcfs_greedy_baseline",
+          "optimization_method": "BASELINE_FCFS_GREEDY",
+          "optimality_scope": "BASELINE_HEURISTIC_NOT_GLOBAL",
+          "is_globally_optimal": false,
+          "time_budget_exceeded": false,
+          "seed": 2026,
+          "data_origin": "SIMULATED",
+          "num_stops": 30,
+          "num_vehicles": 50,
+          "num_bookings": 1000,
+          "num_disruptions": 19,
+          "affected_bookings": 87,
+          "fulfilled_bookings": 83,
+          "unfulfilled_bookings": 4,
+          "fulfilled_passengers": 97,
+          "unfulfilled_passengers": 6,
+          "wheelchair_affected": 4,
+          "wheelchair_fulfilled": 4,
+          "accessible_capacity_remaining": 86,
+          "booking_weighted_avg_wait_minutes": 7.802,
+          "passenger_weighted_avg_wait_minutes": 7.067,
+          "total_waiting_time_minutes": 647.55,
+          "total_passenger_minutes_lost": 685.5,
+          "average_delay_minutes": 7.802,
+          "reassigned_passengers": 83,
+          "fulfillment_by_priority_tier": {
+            "MEDICAL": {
+              "affected_bookings": 2,
+              "fulfilled_bookings": 2,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 2,
+              "fulfilled_passengers": 2,
+              "unfulfilled_passengers": 0
+            },
+            "ACCESSIBLE": {
+              "affected_bookings": 2,
+              "fulfilled_bookings": 2,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 2,
+              "fulfilled_passengers": 2,
+              "unfulfilled_passengers": 0
+            },
+            "SENIOR_OR_YOUTH": {
+              "affected_bookings": 9,
+              "fulfilled_bookings": 9,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 10,
+              "fulfilled_passengers": 10,
+              "unfulfilled_passengers": 0
+            },
+            "STANDARD": {
+              "affected_bookings": 74,
+              "fulfilled_bookings": 70,
+              "unfulfilled_bookings": 4,
+              "affected_passengers": 89,
+              "fulfilled_passengers": 83,
+              "unfulfilled_passengers": 6
+            }
+          },
+          "overbooking_violations": 0,
+          "accessibility_violations": 0,
+          "capacity_utilization": 0.4805,
+          "planning_execution_time_ms": 31.0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "results": [
+        {
+          "algorithm": "wintermesh_optimizer",
+          "optimization_method": "HYBRID_EXACT_UNIT_AND_HEURISTIC_GROUP",
+          "optimality_scope": "UNIT_SUBPROBLEMS_EXACT_GROUPS_HEURISTIC_NOT_GLOBAL",
+          "is_globally_optimal": false,
+          "time_budget_exceeded": false,
+          "seed": 7,
+          "data_origin": "SIMULATED",
+          "num_stops": 30,
+          "num_vehicles": 50,
+          "num_bookings": 1000,
+          "num_disruptions": 19,
+          "affected_bookings": 121,
+          "fulfilled_bookings": 121,
+          "unfulfilled_bookings": 0,
+          "fulfilled_passengers": 135,
+          "unfulfilled_passengers": 0,
+          "wheelchair_affected": 4,
+          "wheelchair_fulfilled": 4,
+          "accessible_capacity_remaining": 100,
+          "booking_weighted_avg_wait_minutes": 8.067,
+          "passenger_weighted_avg_wait_minutes": 8.464,
+          "total_waiting_time_minutes": 976.117,
+          "total_passenger_minutes_lost": 1142.633,
+          "average_delay_minutes": 8.067,
+          "reassigned_passengers": 121,
+          "fulfillment_by_priority_tier": {
+            "MEDICAL": {
+              "affected_bookings": 4,
+              "fulfilled_bookings": 4,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 4,
+              "fulfilled_passengers": 4,
+              "unfulfilled_passengers": 0
+            },
+            "ACCESSIBLE": {
+              "affected_bookings": 0,
+              "fulfilled_bookings": 0,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 0,
+              "fulfilled_passengers": 0,
+              "unfulfilled_passengers": 0
+            },
+            "SENIOR_OR_YOUTH": {
+              "affected_bookings": 9,
+              "fulfilled_bookings": 9,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 11,
+              "fulfilled_passengers": 11,
+              "unfulfilled_passengers": 0
+            },
+            "STANDARD": {
+              "affected_bookings": 108,
+              "fulfilled_bookings": 108,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 120,
+              "fulfilled_passengers": 120,
+              "unfulfilled_passengers": 0
+            }
+          },
+          "overbooking_violations": 0,
+          "accessibility_violations": 0,
+          "capacity_utilization": 0.4781,
+          "planning_execution_time_ms": 78.0
+        },
+        {
+          "algorithm": "fcfs_greedy_baseline",
+          "optimization_method": "BASELINE_FCFS_GREEDY",
+          "optimality_scope": "BASELINE_HEURISTIC_NOT_GLOBAL",
+          "is_globally_optimal": false,
+          "time_budget_exceeded": false,
+          "seed": 7,
+          "data_origin": "SIMULATED",
+          "num_stops": 30,
+          "num_vehicles": 50,
+          "num_bookings": 1000,
+          "num_disruptions": 19,
+          "affected_bookings": 121,
+          "fulfilled_bookings": 121,
+          "unfulfilled_bookings": 0,
+          "fulfilled_passengers": 135,
+          "unfulfilled_passengers": 0,
+          "wheelchair_affected": 4,
+          "wheelchair_fulfilled": 4,
+          "accessible_capacity_remaining": 100,
+          "booking_weighted_avg_wait_minutes": 7.724,
+          "passenger_weighted_avg_wait_minutes": 7.471,
+          "total_waiting_time_minutes": 934.6,
+          "total_passenger_minutes_lost": 1008.6,
+          "average_delay_minutes": 7.724,
+          "reassigned_passengers": 121,
+          "fulfillment_by_priority_tier": {
+            "MEDICAL": {
+              "affected_bookings": 4,
+              "fulfilled_bookings": 4,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 4,
+              "fulfilled_passengers": 4,
+              "unfulfilled_passengers": 0
+            },
+            "ACCESSIBLE": {
+              "affected_bookings": 0,
+              "fulfilled_bookings": 0,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 0,
+              "fulfilled_passengers": 0,
+              "unfulfilled_passengers": 0
+            },
+            "SENIOR_OR_YOUTH": {
+              "affected_bookings": 9,
+              "fulfilled_bookings": 9,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 11,
+              "fulfilled_passengers": 11,
+              "unfulfilled_passengers": 0
+            },
+            "STANDARD": {
+              "affected_bookings": 108,
+              "fulfilled_bookings": 108,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 120,
+              "fulfilled_passengers": 120,
+              "unfulfilled_passengers": 0
+            }
+          },
+          "overbooking_violations": 0,
+          "accessibility_violations": 0,
+          "capacity_utilization": 0.4781,
+          "planning_execution_time_ms": 31.0
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "results": [
+        {
+          "algorithm": "wintermesh_optimizer",
+          "optimization_method": "HYBRID_EXACT_UNIT_AND_HEURISTIC_GROUP",
+          "optimality_scope": "UNIT_SUBPROBLEMS_EXACT_GROUPS_HEURISTIC_NOT_GLOBAL",
+          "is_globally_optimal": false,
+          "time_budget_exceeded": false,
+          "seed": 42,
+          "data_origin": "SIMULATED",
+          "num_stops": 30,
+          "num_vehicles": 50,
+          "num_bookings": 1000,
+          "num_disruptions": 19,
+          "affected_bookings": 107,
+          "fulfilled_bookings": 95,
+          "unfulfilled_bookings": 12,
+          "fulfilled_passengers": 113,
+          "unfulfilled_passengers": 16,
+          "wheelchair_affected": 4,
+          "wheelchair_fulfilled": 3,
+          "accessible_capacity_remaining": 87,
+          "booking_weighted_avg_wait_minutes": 5.786,
+          "passenger_weighted_avg_wait_minutes": 6.371,
+          "total_waiting_time_minutes": 549.633,
+          "total_passenger_minutes_lost": 719.867,
+          "average_delay_minutes": 5.786,
+          "reassigned_passengers": 95,
+          "fulfillment_by_priority_tier": {
+            "MEDICAL": {
+              "affected_bookings": 3,
+              "fulfilled_bookings": 2,
+              "unfulfilled_bookings": 1,
+              "affected_passengers": 4,
+              "fulfilled_passengers": 3,
+              "unfulfilled_passengers": 1
+            },
+            "ACCESSIBLE": {
+              "affected_bookings": 1,
+              "fulfilled_bookings": 1,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 1,
+              "fulfilled_passengers": 1,
+              "unfulfilled_passengers": 0
+            },
+            "SENIOR_OR_YOUTH": {
+              "affected_bookings": 9,
+              "fulfilled_bookings": 9,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 9,
+              "fulfilled_passengers": 9,
+              "unfulfilled_passengers": 0
+            },
+            "STANDARD": {
+              "affected_bookings": 94,
+              "fulfilled_bookings": 83,
+              "unfulfilled_bookings": 11,
+              "affected_passengers": 115,
+              "fulfilled_passengers": 100,
+              "unfulfilled_passengers": 15
+            }
+          },
+          "overbooking_violations": 0,
+          "accessibility_violations": 0,
+          "capacity_utilization": 0.4849,
+          "planning_execution_time_ms": 62.0
+        },
+        {
+          "algorithm": "fcfs_greedy_baseline",
+          "optimization_method": "BASELINE_FCFS_GREEDY",
+          "optimality_scope": "BASELINE_HEURISTIC_NOT_GLOBAL",
+          "is_globally_optimal": false,
+          "time_budget_exceeded": false,
+          "seed": 42,
+          "data_origin": "SIMULATED",
+          "num_stops": 30,
+          "num_vehicles": 50,
+          "num_bookings": 1000,
+          "num_disruptions": 19,
+          "affected_bookings": 107,
+          "fulfilled_bookings": 95,
+          "unfulfilled_bookings": 12,
+          "fulfilled_passengers": 113,
+          "unfulfilled_passengers": 16,
+          "wheelchair_affected": 4,
+          "wheelchair_fulfilled": 3,
+          "accessible_capacity_remaining": 87,
+          "booking_weighted_avg_wait_minutes": 5.3,
+          "passenger_weighted_avg_wait_minutes": 5.599,
+          "total_waiting_time_minutes": 503.5,
+          "total_passenger_minutes_lost": 632.733,
+          "average_delay_minutes": 5.3,
+          "reassigned_passengers": 95,
+          "fulfillment_by_priority_tier": {
+            "MEDICAL": {
+              "affected_bookings": 3,
+              "fulfilled_bookings": 2,
+              "unfulfilled_bookings": 1,
+              "affected_passengers": 4,
+              "fulfilled_passengers": 3,
+              "unfulfilled_passengers": 1
+            },
+            "ACCESSIBLE": {
+              "affected_bookings": 1,
+              "fulfilled_bookings": 1,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 1,
+              "fulfilled_passengers": 1,
+              "unfulfilled_passengers": 0
+            },
+            "SENIOR_OR_YOUTH": {
+              "affected_bookings": 9,
+              "fulfilled_bookings": 9,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 9,
+              "fulfilled_passengers": 9,
+              "unfulfilled_passengers": 0
+            },
+            "STANDARD": {
+              "affected_bookings": 94,
+              "fulfilled_bookings": 83,
+              "unfulfilled_bookings": 11,
+              "affected_passengers": 115,
+              "fulfilled_passengers": 100,
+              "unfulfilled_passengers": 15
+            }
+          },
+          "overbooking_violations": 0,
+          "accessibility_violations": 0,
+          "capacity_utilization": 0.4849,
+          "planning_execution_time_ms": 32.0
+        }
+      ]
+    },
+    {
+      "seed": 99,
+      "results": [
+        {
+          "algorithm": "wintermesh_optimizer",
+          "optimization_method": "HYBRID_EXACT_UNIT_AND_HEURISTIC_GROUP",
+          "optimality_scope": "UNIT_SUBPROBLEMS_EXACT_GROUPS_HEURISTIC_NOT_GLOBAL",
+          "is_globally_optimal": false,
+          "time_budget_exceeded": false,
+          "seed": 99,
+          "data_origin": "SIMULATED",
+          "num_stops": 30,
+          "num_vehicles": 50,
+          "num_bookings": 1000,
+          "num_disruptions": 19,
+          "affected_bookings": 92,
+          "fulfilled_bookings": 92,
+          "unfulfilled_bookings": 0,
+          "fulfilled_passengers": 105,
+          "unfulfilled_passengers": 0,
+          "wheelchair_affected": 2,
+          "wheelchair_fulfilled": 2,
+          "accessible_capacity_remaining": 113,
+          "booking_weighted_avg_wait_minutes": 12.259,
+          "passenger_weighted_avg_wait_minutes": 13.172,
+          "total_waiting_time_minutes": 1127.817,
+          "total_passenger_minutes_lost": 1383.05,
+          "average_delay_minutes": 12.259,
+          "reassigned_passengers": 92,
+          "fulfillment_by_priority_tier": {
+            "MEDICAL": {
+              "affected_bookings": 2,
+              "fulfilled_bookings": 2,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 2,
+              "fulfilled_passengers": 2,
+              "unfulfilled_passengers": 0
+            },
+            "ACCESSIBLE": {
+              "affected_bookings": 0,
+              "fulfilled_bookings": 0,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 0,
+              "fulfilled_passengers": 0,
+              "unfulfilled_passengers": 0
+            },
+            "SENIOR_OR_YOUTH": {
+              "affected_bookings": 14,
+              "fulfilled_bookings": 14,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 18,
+              "fulfilled_passengers": 18,
+              "unfulfilled_passengers": 0
+            },
+            "STANDARD": {
+              "affected_bookings": 76,
+              "fulfilled_bookings": 76,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 85,
+              "fulfilled_passengers": 85,
+              "unfulfilled_passengers": 0
+            }
+          },
+          "overbooking_violations": 0,
+          "accessibility_violations": 0,
+          "capacity_utilization": 0.4644,
+          "planning_execution_time_ms": 32.0
+        },
+        {
+          "algorithm": "fcfs_greedy_baseline",
+          "optimization_method": "BASELINE_FCFS_GREEDY",
+          "optimality_scope": "BASELINE_HEURISTIC_NOT_GLOBAL",
+          "is_globally_optimal": false,
+          "time_budget_exceeded": false,
+          "seed": 99,
+          "data_origin": "SIMULATED",
+          "num_stops": 30,
+          "num_vehicles": 50,
+          "num_bookings": 1000,
+          "num_disruptions": 19,
+          "affected_bookings": 92,
+          "fulfilled_bookings": 91,
+          "unfulfilled_bookings": 1,
+          "fulfilled_passengers": 104,
+          "unfulfilled_passengers": 1,
+          "wheelchair_affected": 2,
+          "wheelchair_fulfilled": 2,
+          "accessible_capacity_remaining": 113,
+          "booking_weighted_avg_wait_minutes": 11.548,
+          "passenger_weighted_avg_wait_minutes": 11.846,
+          "total_waiting_time_minutes": 1050.833,
+          "total_passenger_minutes_lost": 1232.033,
+          "average_delay_minutes": 11.548,
+          "reassigned_passengers": 91,
+          "fulfillment_by_priority_tier": {
+            "MEDICAL": {
+              "affected_bookings": 2,
+              "fulfilled_bookings": 2,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 2,
+              "fulfilled_passengers": 2,
+              "unfulfilled_passengers": 0
+            },
+            "ACCESSIBLE": {
+              "affected_bookings": 0,
+              "fulfilled_bookings": 0,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 0,
+              "fulfilled_passengers": 0,
+              "unfulfilled_passengers": 0
+            },
+            "SENIOR_OR_YOUTH": {
+              "affected_bookings": 14,
+              "fulfilled_bookings": 14,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 18,
+              "fulfilled_passengers": 18,
+              "unfulfilled_passengers": 0
+            },
+            "STANDARD": {
+              "affected_bookings": 76,
+              "fulfilled_bookings": 75,
+              "unfulfilled_bookings": 1,
+              "affected_passengers": 85,
+              "fulfilled_passengers": 84,
+              "unfulfilled_passengers": 1
+            }
+          },
+          "overbooking_violations": 0,
+          "accessibility_violations": 0,
+          "capacity_utilization": 0.464,
+          "planning_execution_time_ms": 16.0
+        }
+      ]
+    },
+    {
+      "seed": 101,
+      "results": [
+        {
+          "algorithm": "wintermesh_optimizer",
+          "optimization_method": "HYBRID_EXACT_UNIT_AND_HEURISTIC_GROUP",
+          "optimality_scope": "UNIT_SUBPROBLEMS_EXACT_GROUPS_HEURISTIC_NOT_GLOBAL",
+          "is_globally_optimal": false,
+          "time_budget_exceeded": false,
+          "seed": 101,
+          "data_origin": "SIMULATED",
+          "num_stops": 30,
+          "num_vehicles": 50,
+          "num_bookings": 1000,
+          "num_disruptions": 19,
+          "affected_bookings": 93,
+          "fulfilled_bookings": 93,
+          "unfulfilled_bookings": 0,
+          "fulfilled_passengers": 108,
+          "unfulfilled_passengers": 0,
+          "wheelchair_affected": 2,
+          "wheelchair_fulfilled": 2,
+          "accessible_capacity_remaining": 107,
+          "booking_weighted_avg_wait_minutes": 7.955,
+          "passenger_weighted_avg_wait_minutes": 8.283,
+          "total_waiting_time_minutes": 739.8,
+          "total_passenger_minutes_lost": 894.6,
+          "average_delay_minutes": 7.955,
+          "reassigned_passengers": 93,
+          "fulfillment_by_priority_tier": {
+            "MEDICAL": {
+              "affected_bookings": 1,
+              "fulfilled_bookings": 1,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 1,
+              "fulfilled_passengers": 1,
+              "unfulfilled_passengers": 0
+            },
+            "ACCESSIBLE": {
+              "affected_bookings": 1,
+              "fulfilled_bookings": 1,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 1,
+              "fulfilled_passengers": 1,
+              "unfulfilled_passengers": 0
+            },
+            "SENIOR_OR_YOUTH": {
+              "affected_bookings": 9,
+              "fulfilled_bookings": 9,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 9,
+              "fulfilled_passengers": 9,
+              "unfulfilled_passengers": 0
+            },
+            "STANDARD": {
+              "affected_bookings": 82,
+              "fulfilled_bookings": 82,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 97,
+              "fulfilled_passengers": 97,
+              "unfulfilled_passengers": 0
+            }
+          },
+          "overbooking_violations": 0,
+          "accessibility_violations": 0,
+          "capacity_utilization": 0.5004,
+          "planning_execution_time_ms": 47.0
+        },
+        {
+          "algorithm": "fcfs_greedy_baseline",
+          "optimization_method": "BASELINE_FCFS_GREEDY",
+          "optimality_scope": "BASELINE_HEURISTIC_NOT_GLOBAL",
+          "is_globally_optimal": false,
+          "time_budget_exceeded": false,
+          "seed": 101,
+          "data_origin": "SIMULATED",
+          "num_stops": 30,
+          "num_vehicles": 50,
+          "num_bookings": 1000,
+          "num_disruptions": 19,
+          "affected_bookings": 93,
+          "fulfilled_bookings": 93,
+          "unfulfilled_bookings": 0,
+          "fulfilled_passengers": 108,
+          "unfulfilled_passengers": 0,
+          "wheelchair_affected": 2,
+          "wheelchair_fulfilled": 2,
+          "accessible_capacity_remaining": 107,
+          "booking_weighted_avg_wait_minutes": 6.79,
+          "passenger_weighted_avg_wait_minutes": 7.097,
+          "total_waiting_time_minutes": 631.433,
+          "total_passenger_minutes_lost": 766.433,
+          "average_delay_minutes": 6.79,
+          "reassigned_passengers": 93,
+          "fulfillment_by_priority_tier": {
+            "MEDICAL": {
+              "affected_bookings": 1,
+              "fulfilled_bookings": 1,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 1,
+              "fulfilled_passengers": 1,
+              "unfulfilled_passengers": 0
+            },
+            "ACCESSIBLE": {
+              "affected_bookings": 1,
+              "fulfilled_bookings": 1,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 1,
+              "fulfilled_passengers": 1,
+              "unfulfilled_passengers": 0
+            },
+            "SENIOR_OR_YOUTH": {
+              "affected_bookings": 9,
+              "fulfilled_bookings": 9,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 9,
+              "fulfilled_passengers": 9,
+              "unfulfilled_passengers": 0
+            },
+            "STANDARD": {
+              "affected_bookings": 82,
+              "fulfilled_bookings": 82,
+              "unfulfilled_bookings": 0,
+              "affected_passengers": 97,
+              "fulfilled_passengers": 97,
+              "unfulfilled_passengers": 0
+            }
+          },
+          "overbooking_violations": 0,
+          "accessibility_violations": 0,
+          "capacity_utilization": 0.5004,
+          "planning_execution_time_ms": 31.0
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "algorithm": "wintermesh_optimizer",
+      "optimization_method": "HYBRID_EXACT_UNIT_AND_HEURISTIC_GROUP",
+      "optimality_scope": "UNIT_SUBPROBLEMS_EXACT_GROUPS_HEURISTIC_NOT_GLOBAL",
+      "is_globally_optimal": false,
+      "time_budget_exceeded": false,
+      "seed": 2026,
+      "data_origin": "SIMULATED",
+      "num_stops": 30,
+      "num_vehicles": 50,
+      "num_bookings": 1000,
+      "num_disruptions": 19,
+      "affected_bookings": 87,
+      "fulfilled_bookings": 81,
+      "unfulfilled_bookings": 6,
+      "fulfilled_passengers": 97,
+      "unfulfilled_passengers": 6,
+      "wheelchair_affected": 4,
+      "wheelchair_fulfilled": 4,
+      "accessible_capacity_remaining": 86,
+      "booking_weighted_avg_wait_minutes": 7.2,
+      "passenger_weighted_avg_wait_minutes": 7.147,
+      "total_waiting_time_minutes": 583.217,
+      "total_passenger_minutes_lost": 693.217,
+      "average_delay_minutes": 7.2,
+      "reassigned_passengers": 81,
+      "fulfillment_by_priority_tier": {
+        "MEDICAL": {
+          "affected_bookings": 2,
+          "fulfilled_bookings": 2,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 2,
+          "fulfilled_passengers": 2,
+          "unfulfilled_passengers": 0
+        },
+        "ACCESSIBLE": {
+          "affected_bookings": 2,
+          "fulfilled_bookings": 2,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 2,
+          "fulfilled_passengers": 2,
+          "unfulfilled_passengers": 0
+        },
+        "SENIOR_OR_YOUTH": {
+          "affected_bookings": 9,
+          "fulfilled_bookings": 9,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 10,
+          "fulfilled_passengers": 10,
+          "unfulfilled_passengers": 0
+        },
+        "STANDARD": {
+          "affected_bookings": 74,
+          "fulfilled_bookings": 68,
+          "unfulfilled_bookings": 6,
+          "affected_passengers": 89,
+          "fulfilled_passengers": 83,
+          "unfulfilled_passengers": 6
+        }
+      },
+      "overbooking_violations": 0,
+      "accessibility_violations": 0,
+      "capacity_utilization": 0.4805,
+      "planning_execution_time_ms": 31.0
+    },
+    {
+      "algorithm": "fcfs_greedy_baseline",
+      "optimization_method": "BASELINE_FCFS_GREEDY",
+      "optimality_scope": "BASELINE_HEURISTIC_NOT_GLOBAL",
+      "is_globally_optimal": false,
+      "time_budget_exceeded": false,
+      "seed": 2026,
+      "data_origin": "SIMULATED",
+      "num_stops": 30,
+      "num_vehicles": 50,
+      "num_bookings": 1000,
+      "num_disruptions": 19,
+      "affected_bookings": 87,
+      "fulfilled_bookings": 83,
+      "unfulfilled_bookings": 4,
+      "fulfilled_passengers": 97,
+      "unfulfilled_passengers": 6,
+      "wheelchair_affected": 4,
+      "wheelchair_fulfilled": 4,
+      "accessible_capacity_remaining": 86,
+      "booking_weighted_avg_wait_minutes": 7.802,
+      "passenger_weighted_avg_wait_minutes": 7.067,
+      "total_waiting_time_minutes": 647.55,
+      "total_passenger_minutes_lost": 685.5,
+      "average_delay_minutes": 7.802,
+      "reassigned_passengers": 83,
+      "fulfillment_by_priority_tier": {
+        "MEDICAL": {
+          "affected_bookings": 2,
+          "fulfilled_bookings": 2,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 2,
+          "fulfilled_passengers": 2,
+          "unfulfilled_passengers": 0
+        },
+        "ACCESSIBLE": {
+          "affected_bookings": 2,
+          "fulfilled_bookings": 2,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 2,
+          "fulfilled_passengers": 2,
+          "unfulfilled_passengers": 0
+        },
+        "SENIOR_OR_YOUTH": {
+          "affected_bookings": 9,
+          "fulfilled_bookings": 9,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 10,
+          "fulfilled_passengers": 10,
+          "unfulfilled_passengers": 0
+        },
+        "STANDARD": {
+          "affected_bookings": 74,
+          "fulfilled_bookings": 70,
+          "unfulfilled_bookings": 4,
+          "affected_passengers": 89,
+          "fulfilled_passengers": 83,
+          "unfulfilled_passengers": 6
+        }
+      },
+      "overbooking_violations": 0,
+      "accessibility_violations": 0,
+      "capacity_utilization": 0.4805,
+      "planning_execution_time_ms": 31.0
+    },
+    {
+      "algorithm": "wintermesh_optimizer",
+      "optimization_method": "HYBRID_EXACT_UNIT_AND_HEURISTIC_GROUP",
+      "optimality_scope": "UNIT_SUBPROBLEMS_EXACT_GROUPS_HEURISTIC_NOT_GLOBAL",
+      "is_globally_optimal": false,
+      "time_budget_exceeded": false,
+      "seed": 7,
+      "data_origin": "SIMULATED",
+      "num_stops": 30,
+      "num_vehicles": 50,
+      "num_bookings": 1000,
+      "num_disruptions": 19,
+      "affected_bookings": 121,
+      "fulfilled_bookings": 121,
+      "unfulfilled_bookings": 0,
+      "fulfilled_passengers": 135,
+      "unfulfilled_passengers": 0,
+      "wheelchair_affected": 4,
+      "wheelchair_fulfilled": 4,
+      "accessible_capacity_remaining": 100,
+      "booking_weighted_avg_wait_minutes": 8.067,
+      "passenger_weighted_avg_wait_minutes": 8.464,
+      "total_waiting_time_minutes": 976.117,
+      "total_passenger_minutes_lost": 1142.633,
+      "average_delay_minutes": 8.067,
+      "reassigned_passengers": 121,
+      "fulfillment_by_priority_tier": {
+        "MEDICAL": {
+          "affected_bookings": 4,
+          "fulfilled_bookings": 4,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 4,
+          "fulfilled_passengers": 4,
+          "unfulfilled_passengers": 0
+        },
+        "ACCESSIBLE": {
+          "affected_bookings": 0,
+          "fulfilled_bookings": 0,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 0,
+          "fulfilled_passengers": 0,
+          "unfulfilled_passengers": 0
+        },
+        "SENIOR_OR_YOUTH": {
+          "affected_bookings": 9,
+          "fulfilled_bookings": 9,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 11,
+          "fulfilled_passengers": 11,
+          "unfulfilled_passengers": 0
+        },
+        "STANDARD": {
+          "affected_bookings": 108,
+          "fulfilled_bookings": 108,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 120,
+          "fulfilled_passengers": 120,
+          "unfulfilled_passengers": 0
+        }
+      },
+      "overbooking_violations": 0,
+      "accessibility_violations": 0,
+      "capacity_utilization": 0.4781,
+      "planning_execution_time_ms": 78.0
+    },
+    {
+      "algorithm": "fcfs_greedy_baseline",
+      "optimization_method": "BASELINE_FCFS_GREEDY",
+      "optimality_scope": "BASELINE_HEURISTIC_NOT_GLOBAL",
+      "is_globally_optimal": false,
+      "time_budget_exceeded": false,
+      "seed": 7,
+      "data_origin": "SIMULATED",
+      "num_stops": 30,
+      "num_vehicles": 50,
+      "num_bookings": 1000,
+      "num_disruptions": 19,
+      "affected_bookings": 121,
+      "fulfilled_bookings": 121,
+      "unfulfilled_bookings": 0,
+      "fulfilled_passengers": 135,
+      "unfulfilled_passengers": 0,
+      "wheelchair_affected": 4,
+      "wheelchair_fulfilled": 4,
+      "accessible_capacity_remaining": 100,
+      "booking_weighted_avg_wait_minutes": 7.724,
+      "passenger_weighted_avg_wait_minutes": 7.471,
+      "total_waiting_time_minutes": 934.6,
+      "total_passenger_minutes_lost": 1008.6,
+      "average_delay_minutes": 7.724,
+      "reassigned_passengers": 121,
+      "fulfillment_by_priority_tier": {
+        "MEDICAL": {
+          "affected_bookings": 4,
+          "fulfilled_bookings": 4,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 4,
+          "fulfilled_passengers": 4,
+          "unfulfilled_passengers": 0
+        },
+        "ACCESSIBLE": {
+          "affected_bookings": 0,
+          "fulfilled_bookings": 0,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 0,
+          "fulfilled_passengers": 0,
+          "unfulfilled_passengers": 0
+        },
+        "SENIOR_OR_YOUTH": {
+          "affected_bookings": 9,
+          "fulfilled_bookings": 9,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 11,
+          "fulfilled_passengers": 11,
+          "unfulfilled_passengers": 0
+        },
+        "STANDARD": {
+          "affected_bookings": 108,
+          "fulfilled_bookings": 108,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 120,
+          "fulfilled_passengers": 120,
+          "unfulfilled_passengers": 0
+        }
+      },
+      "overbooking_violations": 0,
+      "accessibility_violations": 0,
+      "capacity_utilization": 0.4781,
+      "planning_execution_time_ms": 31.0
+    },
+    {
+      "algorithm": "wintermesh_optimizer",
+      "optimization_method": "HYBRID_EXACT_UNIT_AND_HEURISTIC_GROUP",
+      "optimality_scope": "UNIT_SUBPROBLEMS_EXACT_GROUPS_HEURISTIC_NOT_GLOBAL",
+      "is_globally_optimal": false,
+      "time_budget_exceeded": false,
+      "seed": 42,
+      "data_origin": "SIMULATED",
+      "num_stops": 30,
+      "num_vehicles": 50,
+      "num_bookings": 1000,
+      "num_disruptions": 19,
+      "affected_bookings": 107,
+      "fulfilled_bookings": 95,
+      "unfulfilled_bookings": 12,
+      "fulfilled_passengers": 113,
+      "unfulfilled_passengers": 16,
+      "wheelchair_affected": 4,
+      "wheelchair_fulfilled": 3,
+      "accessible_capacity_remaining": 87,
+      "booking_weighted_avg_wait_minutes": 5.786,
+      "passenger_weighted_avg_wait_minutes": 6.371,
+      "total_waiting_time_minutes": 549.633,
+      "total_passenger_minutes_lost": 719.867,
+      "average_delay_minutes": 5.786,
+      "reassigned_passengers": 95,
+      "fulfillment_by_priority_tier": {
+        "MEDICAL": {
+          "affected_bookings": 3,
+          "fulfilled_bookings": 2,
+          "unfulfilled_bookings": 1,
+          "affected_passengers": 4,
+          "fulfilled_passengers": 3,
+          "unfulfilled_passengers": 1
+        },
+        "ACCESSIBLE": {
+          "affected_bookings": 1,
+          "fulfilled_bookings": 1,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 1,
+          "fulfilled_passengers": 1,
+          "unfulfilled_passengers": 0
+        },
+        "SENIOR_OR_YOUTH": {
+          "affected_bookings": 9,
+          "fulfilled_bookings": 9,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 9,
+          "fulfilled_passengers": 9,
+          "unfulfilled_passengers": 0
+        },
+        "STANDARD": {
+          "affected_bookings": 94,
+          "fulfilled_bookings": 83,
+          "unfulfilled_bookings": 11,
+          "affected_passengers": 115,
+          "fulfilled_passengers": 100,
+          "unfulfilled_passengers": 15
+        }
+      },
+      "overbooking_violations": 0,
+      "accessibility_violations": 0,
+      "capacity_utilization": 0.4849,
+      "planning_execution_time_ms": 62.0
+    },
+    {
+      "algorithm": "fcfs_greedy_baseline",
+      "optimization_method": "BASELINE_FCFS_GREEDY",
+      "optimality_scope": "BASELINE_HEURISTIC_NOT_GLOBAL",
+      "is_globally_optimal": false,
+      "time_budget_exceeded": false,
+      "seed": 42,
+      "data_origin": "SIMULATED",
+      "num_stops": 30,
+      "num_vehicles": 50,
+      "num_bookings": 1000,
+      "num_disruptions": 19,
+      "affected_bookings": 107,
+      "fulfilled_bookings": 95,
+      "unfulfilled_bookings": 12,
+      "fulfilled_passengers": 113,
+      "unfulfilled_passengers": 16,
+      "wheelchair_affected": 4,
+      "wheelchair_fulfilled": 3,
+      "accessible_capacity_remaining": 87,
+      "booking_weighted_avg_wait_minutes": 5.3,
+      "passenger_weighted_avg_wait_minutes": 5.599,
+      "total_waiting_time_minutes": 503.5,
+      "total_passenger_minutes_lost": 632.733,
+      "average_delay_minutes": 5.3,
+      "reassigned_passengers": 95,
+      "fulfillment_by_priority_tier": {
+        "MEDICAL": {
+          "affected_bookings": 3,
+          "fulfilled_bookings": 2,
+          "unfulfilled_bookings": 1,
+          "affected_passengers": 4,
+          "fulfilled_passengers": 3,
+          "unfulfilled_passengers": 1
+        },
+        "ACCESSIBLE": {
+          "affected_bookings": 1,
+          "fulfilled_bookings": 1,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 1,
+          "fulfilled_passengers": 1,
+          "unfulfilled_passengers": 0
+        },
+        "SENIOR_OR_YOUTH": {
+          "affected_bookings": 9,
+          "fulfilled_bookings": 9,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 9,
+          "fulfilled_passengers": 9,
+          "unfulfilled_passengers": 0
+        },
+        "STANDARD": {
+          "affected_bookings": 94,
+          "fulfilled_bookings": 83,
+          "unfulfilled_bookings": 11,
+          "affected_passengers": 115,
+          "fulfilled_passengers": 100,
+          "unfulfilled_passengers": 15
+        }
+      },
+      "overbooking_violations": 0,
+      "accessibility_violations": 0,
+      "capacity_utilization": 0.4849,
+      "planning_execution_time_ms": 32.0
+    },
+    {
+      "algorithm": "wintermesh_optimizer",
+      "optimization_method": "HYBRID_EXACT_UNIT_AND_HEURISTIC_GROUP",
+      "optimality_scope": "UNIT_SUBPROBLEMS_EXACT_GROUPS_HEURISTIC_NOT_GLOBAL",
+      "is_globally_optimal": false,
+      "time_budget_exceeded": false,
+      "seed": 99,
+      "data_origin": "SIMULATED",
+      "num_stops": 30,
+      "num_vehicles": 50,
+      "num_bookings": 1000,
+      "num_disruptions": 19,
+      "affected_bookings": 92,
+      "fulfilled_bookings": 92,
+      "unfulfilled_bookings": 0,
+      "fulfilled_passengers": 105,
+      "unfulfilled_passengers": 0,
+      "wheelchair_affected": 2,
+      "wheelchair_fulfilled": 2,
+      "accessible_capacity_remaining": 113,
+      "booking_weighted_avg_wait_minutes": 12.259,
+      "passenger_weighted_avg_wait_minutes": 13.172,
+      "total_waiting_time_minutes": 1127.817,
+      "total_passenger_minutes_lost": 1383.05,
+      "average_delay_minutes": 12.259,
+      "reassigned_passengers": 92,
+      "fulfillment_by_priority_tier": {
+        "MEDICAL": {
+          "affected_bookings": 2,
+          "fulfilled_bookings": 2,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 2,
+          "fulfilled_passengers": 2,
+          "unfulfilled_passengers": 0
+        },
+        "ACCESSIBLE": {
+          "affected_bookings": 0,
+          "fulfilled_bookings": 0,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 0,
+          "fulfilled_passengers": 0,
+          "unfulfilled_passengers": 0
+        },
+        "SENIOR_OR_YOUTH": {
+          "affected_bookings": 14,
+          "fulfilled_bookings": 14,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 18,
+          "fulfilled_passengers": 18,
+          "unfulfilled_passengers": 0
+        },
+        "STANDARD": {
+          "affected_bookings": 76,
+          "fulfilled_bookings": 76,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 85,
+          "fulfilled_passengers": 85,
+          "unfulfilled_passengers": 0
+        }
+      },
+      "overbooking_violations": 0,
+      "accessibility_violations": 0,
+      "capacity_utilization": 0.4644,
+      "planning_execution_time_ms": 32.0
+    },
+    {
+      "algorithm": "fcfs_greedy_baseline",
+      "optimization_method": "BASELINE_FCFS_GREEDY",
+      "optimality_scope": "BASELINE_HEURISTIC_NOT_GLOBAL",
+      "is_globally_optimal": false,
+      "time_budget_exceeded": false,
+      "seed": 99,
+      "data_origin": "SIMULATED",
+      "num_stops": 30,
+      "num_vehicles": 50,
+      "num_bookings": 1000,
+      "num_disruptions": 19,
+      "affected_bookings": 92,
+      "fulfilled_bookings": 91,
+      "unfulfilled_bookings": 1,
+      "fulfilled_passengers": 104,
+      "unfulfilled_passengers": 1,
+      "wheelchair_affected": 2,
+      "wheelchair_fulfilled": 2,
+      "accessible_capacity_remaining": 113,
+      "booking_weighted_avg_wait_minutes": 11.548,
+      "passenger_weighted_avg_wait_minutes": 11.846,
+      "total_waiting_time_minutes": 1050.833,
+      "total_passenger_minutes_lost": 1232.033,
+      "average_delay_minutes": 11.548,
+      "reassigned_passengers": 91,
+      "fulfillment_by_priority_tier": {
+        "MEDICAL": {
+          "affected_bookings": 2,
+          "fulfilled_bookings": 2,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 2,
+          "fulfilled_passengers": 2,
+          "unfulfilled_passengers": 0
+        },
+        "ACCESSIBLE": {
+          "affected_bookings": 0,
+          "fulfilled_bookings": 0,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 0,
+          "fulfilled_passengers": 0,
+          "unfulfilled_passengers": 0
+        },
+        "SENIOR_OR_YOUTH": {
+          "affected_bookings": 14,
+          "fulfilled_bookings": 14,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 18,
+          "fulfilled_passengers": 18,
+          "unfulfilled_passengers": 0
+        },
+        "STANDARD": {
+          "affected_bookings": 76,
+          "fulfilled_bookings": 75,
+          "unfulfilled_bookings": 1,
+          "affected_passengers": 85,
+          "fulfilled_passengers": 84,
+          "unfulfilled_passengers": 1
+        }
+      },
+      "overbooking_violations": 0,
+      "accessibility_violations": 0,
+      "capacity_utilization": 0.464,
+      "planning_execution_time_ms": 16.0
+    },
+    {
+      "algorithm": "wintermesh_optimizer",
+      "optimization_method": "HYBRID_EXACT_UNIT_AND_HEURISTIC_GROUP",
+      "optimality_scope": "UNIT_SUBPROBLEMS_EXACT_GROUPS_HEURISTIC_NOT_GLOBAL",
+      "is_globally_optimal": false,
+      "time_budget_exceeded": false,
+      "seed": 101,
+      "data_origin": "SIMULATED",
+      "num_stops": 30,
+      "num_vehicles": 50,
+      "num_bookings": 1000,
+      "num_disruptions": 19,
+      "affected_bookings": 93,
+      "fulfilled_bookings": 93,
+      "unfulfilled_bookings": 0,
+      "fulfilled_passengers": 108,
+      "unfulfilled_passengers": 0,
+      "wheelchair_affected": 2,
+      "wheelchair_fulfilled": 2,
+      "accessible_capacity_remaining": 107,
+      "booking_weighted_avg_wait_minutes": 7.955,
+      "passenger_weighted_avg_wait_minutes": 8.283,
+      "total_waiting_time_minutes": 739.8,
+      "total_passenger_minutes_lost": 894.6,
+      "average_delay_minutes": 7.955,
+      "reassigned_passengers": 93,
+      "fulfillment_by_priority_tier": {
+        "MEDICAL": {
+          "affected_bookings": 1,
+          "fulfilled_bookings": 1,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 1,
+          "fulfilled_passengers": 1,
+          "unfulfilled_passengers": 0
+        },
+        "ACCESSIBLE": {
+          "affected_bookings": 1,
+          "fulfilled_bookings": 1,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 1,
+          "fulfilled_passengers": 1,
+          "unfulfilled_passengers": 0
+        },
+        "SENIOR_OR_YOUTH": {
+          "affected_bookings": 9,
+          "fulfilled_bookings": 9,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 9,
+          "fulfilled_passengers": 9,
+          "unfulfilled_passengers": 0
+        },
+        "STANDARD": {
+          "affected_bookings": 82,
+          "fulfilled_bookings": 82,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 97,
+          "fulfilled_passengers": 97,
+          "unfulfilled_passengers": 0
+        }
+      },
+      "overbooking_violations": 0,
+      "accessibility_violations": 0,
+      "capacity_utilization": 0.5004,
+      "planning_execution_time_ms": 47.0
+    },
+    {
+      "algorithm": "fcfs_greedy_baseline",
+      "optimization_method": "BASELINE_FCFS_GREEDY",
+      "optimality_scope": "BASELINE_HEURISTIC_NOT_GLOBAL",
+      "is_globally_optimal": false,
+      "time_budget_exceeded": false,
+      "seed": 101,
+      "data_origin": "SIMULATED",
+      "num_stops": 30,
+      "num_vehicles": 50,
+      "num_bookings": 1000,
+      "num_disruptions": 19,
+      "affected_bookings": 93,
+      "fulfilled_bookings": 93,
+      "unfulfilled_bookings": 0,
+      "fulfilled_passengers": 108,
+      "unfulfilled_passengers": 0,
+      "wheelchair_affected": 2,
+      "wheelchair_fulfilled": 2,
+      "accessible_capacity_remaining": 107,
+      "booking_weighted_avg_wait_minutes": 6.79,
+      "passenger_weighted_avg_wait_minutes": 7.097,
+      "total_waiting_time_minutes": 631.433,
+      "total_passenger_minutes_lost": 766.433,
+      "average_delay_minutes": 6.79,
+      "reassigned_passengers": 93,
+      "fulfillment_by_priority_tier": {
+        "MEDICAL": {
+          "affected_bookings": 1,
+          "fulfilled_bookings": 1,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 1,
+          "fulfilled_passengers": 1,
+          "unfulfilled_passengers": 0
+        },
+        "ACCESSIBLE": {
+          "affected_bookings": 1,
+          "fulfilled_bookings": 1,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 1,
+          "fulfilled_passengers": 1,
+          "unfulfilled_passengers": 0
+        },
+        "SENIOR_OR_YOUTH": {
+          "affected_bookings": 9,
+          "fulfilled_bookings": 9,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 9,
+          "fulfilled_passengers": 9,
+          "unfulfilled_passengers": 0
+        },
+        "STANDARD": {
+          "affected_bookings": 82,
+          "fulfilled_bookings": 82,
+          "unfulfilled_bookings": 0,
+          "affected_passengers": 97,
+          "fulfilled_passengers": 97,
+          "unfulfilled_passengers": 0
+        }
+      },
+      "overbooking_violations": 0,
+      "accessibility_violations": 0,
+      "capacity_utilization": 0.5004,
+      "planning_execution_time_ms": 31.0
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+# ==========================================
+# WinterMesh X - .gitignore
+# ==========================================
+
+# Environment & Secrets (NEVER commit credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets.json
+credentials.json
+aws-exports.js
+
+# AWS / SAM / Amplify
+.aws-sam/
+samconfig.toml
+amplify/\#current-cloud-backend/
+amplify/backend/amplify-meta.json
+amplify/.config/local-*
+amplify/mock-data/
+cdk.out/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Node / Vite / React
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local databases / IndexedDB exports / simulator dumps
+*.db
+*.sqlite
+*.sqlite3
+local-data/
+dynamodb-local/
+
+# IDEs & OS
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs & temporary artifacts
+*.log
+tmp/
+temp/

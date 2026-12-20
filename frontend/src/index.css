@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #050a14;
+    color: #e2e8f0;
+  }
+
+  * {
+    border-color: rgba(148, 163, 184, 0.14);
+  }
+}
+
+.panel {
+  @apply bg-navy-900 border border-slate-700/40 rounded-lg;
+}
+
+.panel-header {
+  @apply px-4 py-3 border-b border-slate-700/40 flex items-center justify-between gap-3;
+}
+
+.kpi-value {
+  @apply text-2xl font-semibold tracking-tight font-mono text-slate-50 tabular-nums;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-cyan-500/90 hover:bg-cyan-400 text-navy-950 font-semibold px-3.5 py-2 text-sm transition disabled:opacity-40 disabled:cursor-not-allowed;
+}
+
+.btn-emerald {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-emerald-500/90 hover:bg-emerald-400 text-navy-950 font-semibold px-3.5 py-2 text-sm transition disabled:opacity-40 disabled:cursor-not-allowed;
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-red-500/90 hover:bg-red-400 text-white font-semibold px-3.5 py-2 text-sm transition disabled:opacity-40 disabled:cursor-not-allowed;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-700/60 font-medium px-3 py-2 text-sm transition disabled:opacity-40 disabled:cursor-not-allowed;
+}
+
+.input-field {
+  @apply w-full rounded-md bg-navy-950 border border-slate-700/70 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/40;
+}
+
+/* React Flow dark theme overrides */
+.react-flow__controls button {
+  background: #0d172b !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  color: #cbd5e1 !important;
+}
+.react-flow__controls button:hover {
+  background: #182a4a !important;
+}
+.react-flow__attribution {
+  display: none !important;
+}

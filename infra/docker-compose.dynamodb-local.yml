@@ -1,0 +1,16 @@
+# Local development stack for DynamoDB Local (requires Docker Desktop running).
+# Usage: docker compose -f infra/docker-compose.dynamodb-local.yml up -d
+# Endpoint: http://localhost:8000 (use dummy AWS credentials strictly for local container)
+
+services:
+  dynamodb-local:
+    image: amazon/dynamodb-local:2.5.4
+    container_name: wintermesh-dynamodb-local
+    command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:8000 > /dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

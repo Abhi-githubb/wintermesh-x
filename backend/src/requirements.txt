@@ -1,0 +1,5 @@
+# AWS Lambda runtime dependencies packaged by `sam build` (CodeUri: ../backend/src).
+# Pure domain/optimizer/simulation modules stay 100% Python stdlib.
+boto3>=1.35.0,<2.0.0
+pydantic>=2.7.0,<3.0.0
+fastapi>=0.115.0,<1.0.0

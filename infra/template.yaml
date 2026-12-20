@@ -1,0 +1,264 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  WinterMesh X — Reliability-Aware Autonomous Winter Mobility Orchestration System
+  (Team Forsaken — AWS Winter Hacks 2026).
+  Deploys DynamoDB single table, Cognito User Pool (JWT auth), API Gateway HTTP API,
+  CloudWatch logging, and least-privilege Lambda handler. SQS/DLQ intentionally
+  deferred until async replanning is enabled beyond the verified synchronous flow.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, staging, prod]
+  CorsAllowedOrigins:
+    Type: String
+    Default: "http://localhost:5173"
+    Description: Comma-separated allowed origins for API Gateway CORS.
+  RequireOperatorApproval:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true", "false"]
+  AllowSimulatedData:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true", "false"]
+  TelemetryMaxStaleSeconds:
+    Type: Number
+    Default: 900
+    MinValue: 60
+  CognitoDomainPrefix:
+    Type: String
+    Default: "wintermesh-x-auth"
+    Description: Globally unique domain prefix for Cognito Hosted UI.
+  CallbackUrl:
+    Type: String
+    Default: "http://localhost:5173"
+    Description: Allowed OAuth2 redirect URL (set to Amplify HTTPS URL in prod).
+  LogoutUrl:
+    Type: String
+    Default: "http://localhost:5173"
+    Description: Allowed OAuth2 sign-out redirect URL.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 20
+    MemorySize: 512
+    Tracing: Active
+    Environment:
+      Variables:
+        WINTERMESH_ENV: !Ref Environment
+        USE_IN_MEMORY_REPO: "false"
+        ALLOW_DEV_AUTH: "false"
+        DYNAMODB_TABLE_NAME: !Ref WinterMeshTable
+        CORS_ALLOWED_ORIGINS: !Ref CorsAllowedOrigins
+        REQUIRE_OPERATOR_APPROVAL: !Ref RequireOperatorApproval
+        ALLOW_SIMULATED_DATA: !Ref AllowSimulatedData
+        TELEMETRY_MAX_STALE_SECONDS: !Ref TelemetryMaxStaleSeconds
+
+Resources:
+  # ------------------------------------------------------------------
+  # DynamoDB Single-Table Store (On-Demand, PITR, SSE, TTL)
+  # ------------------------------------------------------------------
+  WinterMeshTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "wintermesh-x-${Environment}"
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      TimeToLiveSpecification:
+        AttributeName: ttl_epoch
+        Enabled: true
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+        - AttributeName: GSI1PK
+          AttributeType: S
+        - AttributeName: GSI1SK
+          AttributeType: S
+        - AttributeName: GSI2PK
+          AttributeType: S
+        - AttributeName: GSI2SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: entity-status-index
+          KeySchema:
+            - AttributeName: GSI1PK
+              KeyType: HASH
+            - AttributeName: GSI1SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: route-origin-index
+          KeySchema:
+            - AttributeName: GSI2PK
+              KeyType: HASH
+            - AttributeName: GSI2SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  # ------------------------------------------------------------------
+  # Amazon Cognito JWT Authentication (Fail-Closed Deployed APIs)
+  # ------------------------------------------------------------------
+  WinterMeshUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub "wintermesh-x-users-${Environment}"
+      AutoVerifiedAttributes: [email]
+      UsernameAttributes: [email]
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 12
+          RequireUppercase: true
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+      Schema:
+        - Name: role
+          AttributeDataType: String
+          Mutable: true
+        - Name: device_id
+          AttributeDataType: String
+          Mutable: true
+
+  WinterMeshUserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      Domain: !Sub "${CognitoDomainPrefix}-${Environment}-${AWS::AccountId}"
+      UserPoolId: !Ref WinterMeshUserPool
+
+  WinterMeshUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub "wintermesh-x-web-${Environment}"
+      UserPoolId: !Ref WinterMeshUserPool
+      GenerateSecret: false
+      SupportedIdentityProviders: [COGNITO]
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, email, profile]
+      CallbackURLs:
+        - !Ref CallbackUrl
+      LogoutURLs:
+        - !Ref LogoutUrl
+      ExplicitAuthFlows:
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+
+  OperatorsGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: OPERATORS
+      Description: Transport operators allowed to approve/commit plans and manage trips.
+      UserPoolId: !Ref WinterMeshUserPool
+
+  DriversGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: DRIVERS
+      Description: Vehicle drivers allowed to submit trip updates and offline sync batches.
+      UserPoolId: !Ref WinterMeshUserPool
+
+  # ------------------------------------------------------------------
+  # CloudWatch Log Group (explicit retention)
+  # ------------------------------------------------------------------
+  WinterMeshApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/wintermesh-x-api-${Environment}"
+      RetentionInDays: 14
+
+  # ------------------------------------------------------------------
+  # API Gateway HTTP API v2 with Cognito JWT Authorizer
+  # ------------------------------------------------------------------
+  WinterMeshHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 25
+      CorsConfiguration:
+        AllowOrigins: !Split [",", !Ref CorsAllowedOrigins]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders:
+          - Authorization
+          - Content-Type
+          - Idempotency-Key
+          - X-Correlation-Id
+          - X-Data-Origin
+      Auth:
+        DefaultAuthorizer: CognitoJwtAuthorizer
+        Authorizers:
+          CognitoJwtAuthorizer:
+            IdentitySource: "$request.header.Authorization"
+            JwtConfiguration:
+              issuer: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${WinterMeshUserPool}"
+              audience:
+                - !Ref WinterMeshUserPoolClient
+
+  # ------------------------------------------------------------------
+  # AWS Lambda API Function (Uses pre-created least-privilege role)
+  # CodeUri ../backend/src contains requirements.txt so `sam build`
+  # bundles boto3/pydantic/fastapi with Handler wintermesh.handlers.lambda_handler.handler.
+  # Runtime permissions live exclusively in infra/lambda-execution-policy.json.
+  # ------------------------------------------------------------------
+  WinterMeshApiFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: WinterMeshApiLogGroup
+    Properties:
+      FunctionName: !Sub "wintermesh-x-api-${Environment}"
+      CodeUri: ../backend/src
+      Handler: wintermesh.handlers.lambda_handler.handler
+      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/wintermesh-x-lambda-execution"
+      Events:
+        HealthCheckPublic:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WinterMeshHttpApi
+            Path: /v1/health
+            Method: GET
+            Auth:
+              Authorizer: NONE
+        ApiProxyGet:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WinterMeshHttpApi
+            Path: /v1/{proxy+}
+            Method: GET
+        ApiProxyPost:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WinterMeshHttpApi
+            Path: /v1/{proxy+}
+            Method: POST
+
+Outputs:
+  ApiEndpoint:
+    Description: Base URL for the deployed WinterMesh X HTTP API.
+    Value: !Sub "https://${WinterMeshHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  TableName:
+    Description: DynamoDB single-table name.
+    Value: !Ref WinterMeshTable
+  UserPoolId:
+    Description: Cognito User Pool ID for authenticating operators and drivers.
+    Value: !Ref WinterMeshUserPool
+  UserPoolClientId:
+    Description: Cognito public SPA client ID (no client secret).
+    Value: !Ref WinterMeshUserPoolClient
+  CognitoHostedUiUrl:
+    Description: Base URL for Cognito Hosted UI OAuth2 PKCE authentication.
+    Value: !Sub "https://${CognitoDomainPrefix}-${Environment}-${AWS::AccountId}.auth.${AWS::Region}.amazoncognito.com"

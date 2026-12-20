@@ -1,0 +1,14 @@
+# WinterMesh X — Backend Runtime Dependencies
+# Note: wintermesh.domain and wintermesh.optimizer intentionally stay pure stdlib
+# for fast Lambda cold starts and full testability without AWS SDK coupling.
+
+# AWS SDK (infrastructure adapters in Phase 2)
+boto3>=1.35.0,<2.0.0
+
+# API boundary validation & serialization (handlers in Phase 2)
+pydantic>=2.7.0,<3.0.0
+
+# Local dev API server (optional in Lambda packaging; excluded by SAM layer/requirements split)
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.30.0,<1.0.0
+python-dotenv>=1.0.1,<2.0.0
